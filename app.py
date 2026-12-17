@@ -56,7 +56,18 @@ from werkzeug.utils import secure_filename
 
 # Load .env configuration in local development; in EC2 production use env/systemd
 load_dotenv()
+# ---------------- AWS CONNECTION ----------------
+REGION = os.environ.get("AWS_REGION", "ap-south-1")
 
+dynamodb = boto3.resource('dynamodb', region_name=REGION)
+sns = boto3.client('sns', region_name=REGION)
+
+users_table = dynamodb.Table('Tailor_Users')
+data_table = dynamodb.Table('Tailor_OTP')
+data_table = dynamodb.Table('Tailor_Notifications')
+data_table = dynamodb.Table('Tailor_Shops')
+
+SNS_TOPIC_ARN = "arn:aws:sns:ap-southeast-2:117442930463:tailor_book:840a587f-a718-4cb6-93d9-69d86fe823f4"
 # ---------------------------------------------------------------------------
 # Timezone & Constants (Asia/Kolkata, INR)
 # ---------------------------------------------------------------------------
